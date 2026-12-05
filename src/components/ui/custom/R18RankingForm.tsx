@@ -64,7 +64,16 @@ export const R18RankingForm: React.FC<R18RankingFormParams> = ({
 const DisableCustomRankingForm: React.FC<{
 	params: R18RankingParams;
 }> = ({
-	params: { keyword, rankingType, sites, min, max, minLength, maxLength },
+	params: {
+		keyword,
+		rankingType,
+		sites,
+		min,
+		max,
+		minLength,
+		maxLength,
+		excludeAi,
+	},
 }: {
 	params: R18RankingParams;
 }) => {
@@ -90,6 +99,7 @@ const DisableCustomRankingForm: React.FC<{
 			</h1>
 			<h2>{genre}</h2>
 			<div className={styles.summary}>
+				{excludeAi && <Tag className={styles.tag}>AI直接使用を除外</Tag>}
 				{(min || max) && (
 					<Tag className={styles.tag}>
 						話数: {min ? `最小${min}` : ""}
@@ -123,6 +133,7 @@ type CustomRankingConfig = {
 	notKeyword: string;
 	byTitle: boolean;
 	byStory: boolean;
+	excludeAi: boolean;
 	sites: {
 		nocturne: boolean;
 		moonLight: boolean;
@@ -146,6 +157,7 @@ function getDefaultValues({
 	kanketsu,
 	rensai,
 	tanpen,
+	excludeAi,
 }: R18RankingParams): CustomRankingConfig {
 	const firstUpdate = parseDateRange(firstUpdateRaw);
 	return {
@@ -154,6 +166,7 @@ function getDefaultValues({
 		notKeyword: notKeyword ?? "",
 		byTitle,
 		byStory,
+		excludeAi: !!excludeAi,
 		sites: {
 			nocturne: sites.includes(R18Site.Nocturne),
 			moonLight: sites.includes(R18Site.MoonLight),
@@ -206,6 +219,7 @@ function convertToParams({
 	length,
 	firstUpdate,
 	status,
+	excludeAi,
 }: CustomRankingConfig): R18RankingParams {
 	return {
 		rankingType,
@@ -230,6 +244,7 @@ function convertToParams({
 					? firstUpdate.term
 					: undefined,
 		...status,
+		excludeAi,
 	};
 }
 
@@ -570,6 +585,22 @@ const EnableCustomRankingForm: React.FC<R18RankingFormParams & InnerParams> = ({
 							}}
 						/>
 						短編
+					</label>
+				</fieldset>
+				<fieldset>
+					<legend className={styles.label}>AI利用</legend>
+					<label>
+						<Checkbox
+							checked={config.excludeAi}
+							onChange={(event) => {
+								const value = event.currentTarget.checked;
+								setConfig((current) => ({
+									...current,
+									excludeAi: value,
+								}));
+							}}
+						/>
+						AI直接使用を除外
 					</label>
 				</fieldset>
 				<fieldset className={styles.actions}>

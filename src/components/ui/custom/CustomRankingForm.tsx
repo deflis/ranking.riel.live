@@ -84,6 +84,7 @@ type CustomRankingConfig = {
 	notKeyword: string;
 	byTitle: boolean;
 	byStory: boolean;
+	excludeAi: boolean;
 } & FilterConfig;
 
 function getDefaultValues({
@@ -101,6 +102,7 @@ function getDefaultValues({
 	kanketsu,
 	rensai,
 	tanpen,
+	excludeAi,
 }: CustomRankingParams): CustomRankingConfig {
 	const firstUpdate = parseDateRange(firstUpdateRaw);
 	return {
@@ -109,6 +111,7 @@ function getDefaultValues({
 		notKeyword: notKeyword ?? "",
 		byTitle,
 		byStory,
+		excludeAi: !!excludeAi,
 		genres: allGenres.reduce(
 			(accumulator, id) => {
 				accumulator[`g${id}`] = genres.includes(id);
@@ -162,6 +165,7 @@ function convertToParams({
 	length,
 	firstUpdate,
 	status,
+	excludeAi,
 }: CustomRankingConfig): CustomRankingParams {
 	return {
 		rankingType,
@@ -181,6 +185,7 @@ function convertToParams({
 					? firstUpdate.term
 					: undefined,
 		...status,
+		excludeAi,
 	};
 }
 
@@ -236,6 +241,7 @@ const DisableCustomRankingForm: React.FC<{
 		rensai,
 		kanketsu,
 		tanpen,
+		excludeAi,
 	},
 }: {
 	params: CustomRankingParams;
@@ -249,6 +255,7 @@ const DisableCustomRankingForm: React.FC<{
 			<div className={styles.summary}>
 				{keyword && <Tag className={styles.tag}>キーワード: {keyword}</Tag>}
 				{notKeyword && <Tag className={styles.tag}>除外: {notKeyword}</Tag>}
+				{excludeAi && <Tag className={styles.tag}>AI直接使用を除外</Tag>}
 				{genres.length > 0 &&
 					genres.map((id) => (
 						<Tag key={id} className={styles.tag}>
@@ -578,6 +585,22 @@ const EnableCustomRankingForm: React.FC<
 							}}
 						/>
 						短編
+					</label>
+				</fieldset>
+				<fieldset>
+					<legend className={styles.label}>AI利用</legend>
+					<label>
+						<Checkbox
+							checked={config.excludeAi}
+							onChange={(event) => {
+								const value = event.currentTarget.checked;
+								setConfig((current) => ({
+									...current,
+									excludeAi: value,
+								}));
+							}}
+						/>
+						AI直接使用を除外
 					</label>
 				</fieldset>
 				<fieldset className={styles.actions}>

@@ -17,6 +17,7 @@ import {
 import { parseDateRange } from "../atoms/filter";
 import type { R18RankingParams } from "../interfaces/CustomRankingParams";
 import { RankingType } from "../interfaces/RankingType";
+import { withExcludedAiKeyword } from "../utils/aiKeyword";
 import { parse } from "../utils/NarouDateFormat";
 import {
 	type RankingData,
@@ -99,6 +100,7 @@ const customRankingKey = (
 		rankingType,
 		keyword,
 		notKeyword,
+		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -177,6 +179,7 @@ const customRankingKey = (
 		[...fields, ...newFields] as const,
 		optionalFields,
 		page,
+		excludeAi,
 	] as const;
 };
 type CustomRankingKey = ReturnType<typeof customRankingKey>;
@@ -203,6 +206,7 @@ const customRankingFetcher: QueryFunction<
 		fields,
 		optionalFields,
 		page,
+		excludeAi,
 	],
 }) => {
 	const searchBuilder = searchR18()
@@ -233,8 +237,9 @@ const customRankingFetcher: QueryFunction<
 	if (keyword) {
 		searchBuilder.word(keyword).byKeyword(true);
 	}
-	if (notKeyword) {
-		searchBuilder.notWord(notKeyword).byKeyword(true);
+	const apiNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
+	if (apiNotKeyword) {
+		searchBuilder.notWord(apiNotKeyword).byKeyword(true);
 	}
 	if (byTitle) {
 		searchBuilder.byTitle(byTitle);

@@ -20,6 +20,7 @@ type CustomRankingSearch = {
 	rensai?: string;
 	kanketsu?: string;
 	tanpen?: string;
+	exclude_ai?: string;
 };
 
 import { prefetchCustomRanking } from "@/modules/data/prefetch";
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/custom/{-$type}")({
 			rensai: search.rensai as string | undefined,
 			kanketsu: search.kanketsu as string | undefined,
 			tanpen: search.tanpen as string | undefined,
+			exclude_ai: search.exclude_ai as string | undefined,
 		};
 	},
 	loaderDeps: ({ search }) => ({ search }),

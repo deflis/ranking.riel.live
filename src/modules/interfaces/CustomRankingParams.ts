@@ -17,6 +17,8 @@ export interface CustomRankingParams {
 	rensai: boolean;
 	kanketsu: boolean;
 	tanpen: boolean;
+	/** true のとき API 呼び出し直前に「AI直接使用」を除外キーワードへ合成する */
+	excludeAi?: boolean;
 	rankingType: RankingType;
 }
 

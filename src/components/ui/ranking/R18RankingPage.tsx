@@ -19,6 +19,7 @@ export type R18RankingSearch = {
 	rensai?: string;
 	kanketsu?: string;
 	tanpen?: string;
+	exclude_ai?: string;
 };
 
 import {
