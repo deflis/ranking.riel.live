@@ -10,6 +10,7 @@ import {
 
 import type { Item } from "../data/types";
 import { allGenres } from "../enum/Genre";
+import { hasAiDirectUseKeyword } from "../utils/aiKeyword";
 
 export const genresAtom = atomWithStorage("genres", Array.from(allGenres));
 export const storyMaxAtom = atomWithStorage<number | undefined>(
@@ -34,6 +35,7 @@ export const firstUpdateRawAtom = atomWithStorage<
 export const enableTanpenAtom = atomWithStorage("enableTanpen", true);
 export const enableRensaiAtom = atomWithStorage("enableRensai", true);
 export const enableKanketsuAtom = atomWithStorage("enableKanketsu", true);
+export const excludeAiAtom = atomWithStorage("excludeAi", false);
 export const firstUpdateAtom = atom((get) =>
 	parseDateRange(get(firstUpdateRawAtom)),
 );
@@ -121,6 +123,7 @@ export const isUseFilterAtom: Atom<boolean> = atom((get) => {
 	const enableTanpen = get(enableTanpenAtom);
 	const enableRensai = get(enableRensaiAtom);
 	const enableKanketsu = get(enableKanketsuAtom);
+	const excludeAi = get(excludeAiAtom);
 	const lengthMax = get(lengthMaxAtom);
 	const lengthMin = get(lengthMinAtom);
 	return (
@@ -132,7 +135,8 @@ export const isUseFilterAtom: Atom<boolean> = atom((get) => {
 		!!firstUpdate ||
 		!enableTanpen ||
 		!enableRensai ||
-		!enableKanketsu
+		!enableKanketsu ||
+		excludeAi
 	);
 });
 
@@ -165,6 +169,7 @@ export type FilterConfig = {
 		rensai: boolean;
 		kanketsu: boolean;
 	};
+	excludeAi: boolean;
 };
 
 export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
@@ -179,6 +184,7 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 		const enableTanpen = get(enableTanpenAtom);
 		const enableRensai = get(enableRensaiAtom);
 		const enableKanketsu = get(enableKanketsuAtom);
+		const excludeAi = get(excludeAiAtom);
 		return {
 			genres: allGenres.reduce(
 				(accumulator, id) => {
@@ -219,6 +225,7 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 				rensai: enableRensai,
 				kanketsu: enableKanketsu,
 			},
+			excludeAi,
 		};
 	},
 	(_, set, config) => {
@@ -265,6 +272,7 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 		set(enableTanpenAtom, config.status.tanpen);
 		set(enableRensaiAtom, config.status.rensai);
 		set(enableKanketsuAtom, config.status.kanketsu);
+		set(excludeAiAtom, config.excludeAi);
 	},
 );
 
@@ -276,6 +284,7 @@ export const filterAtom = atom((get) => {
 	const enableTanpen = get(enableTanpenAtom);
 	const enableRensai = get(enableRensaiAtom);
 	const enableKanketsu = get(enableKanketsuAtom);
+	const excludeAi = get(excludeAiAtom);
 	const lengthMax = get(lengthMaxAtom);
 	const lengthMin = get(lengthMinAtom);
 	return (item: Item): boolean =>
@@ -295,5 +304,6 @@ export const filterAtom = atom((get) => {
 			) < 0) &&
 		((enableTanpen && item.noveltype === 2) ||
 			(enableRensai && item.noveltype === 1 && item.end === 1) ||
-			(enableKanketsu && item.noveltype === 1 && item.end === 0));
+			(enableKanketsu && item.noveltype === 1 && item.end === 0)) &&
+		(!excludeAi || !hasAiDirectUseKeyword(item.keyword));
 });

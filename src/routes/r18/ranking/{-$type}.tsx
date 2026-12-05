@@ -29,6 +29,7 @@ export const Route = createFileRoute("/r18/ranking/{-$type}")({
 			rensai: search.rensai as string | undefined,
 			kanketsu: search.kanketsu as string | undefined,
 			tanpen: search.tanpen as string | undefined,
+			exclude_ai: search.exclude_ai as string | undefined,
 		};
 	},
 	loaderDeps: ({ search }) => ({ search }),

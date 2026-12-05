@@ -122,6 +122,7 @@ describe("parseCustomRankingParams", () => {
 			rensai: "0",
 			kanketsu: "1",
 			tanpen: "0",
+			exclude_ai: "1",
 		};
 		const result = parseCustomRankingParams(RankingType.Weekly, search);
 
@@ -139,6 +140,7 @@ describe("parseCustomRankingParams", () => {
 			rensai: false,
 			kanketsu: true,
 			tanpen: false,
+			excludeAi: true,
 			rankingType: RankingType.Weekly,
 		});
 	});
@@ -160,6 +162,7 @@ describe("parseCustomRankingParams", () => {
 			rensai: true,
 			kanketsu: true,
 			tanpen: true,
+			excludeAi: false,
 			rankingType: RankingType.Daily,
 		});
 	});
@@ -181,6 +184,7 @@ describe("parseR18RankingParams", () => {
 			rensai: "1",
 			kanketsu: "0",
 			tanpen: "1",
+			exclude_ai: "1",
 		};
 		const result = parseR18RankingParams(RankingType.Monthly, search);
 
@@ -198,6 +202,7 @@ describe("parseR18RankingParams", () => {
 			rensai: true,
 			kanketsu: false,
 			tanpen: true,
+			excludeAi: true,
 			rankingType: RankingType.Monthly,
 		});
 	});
@@ -219,6 +224,7 @@ describe("parseR18RankingParams", () => {
 			rensai: true,
 			kanketsu: true,
 			tanpen: true,
+			excludeAi: false,
 			rankingType: RankingType.Daily,
 		});
 	});
@@ -240,6 +246,7 @@ describe("buildCustomRankingSearch", () => {
 			rensai: false,
 			kanketsu: true,
 			tanpen: false,
+			excludeAi: true,
 		};
 		const result = buildCustomRankingSearch(params);
 
@@ -257,6 +264,7 @@ describe("buildCustomRankingSearch", () => {
 			rensai: 0,
 			kanketsu: undefined,
 			tanpen: 0,
+			exclude_ai: 1,
 		});
 	});
 
@@ -303,6 +311,7 @@ describe("buildR18RankingSearch", () => {
 			rensai: true,
 			kanketsu: false,
 			tanpen: true,
+			excludeAi: true,
 		};
 		const result = buildR18RankingSearch(params);
 
@@ -320,6 +329,7 @@ describe("buildR18RankingSearch", () => {
 			rensai: undefined,
 			kanketsu: 0,
 			tanpen: undefined,
+			exclude_ai: 1,
 		});
 	});
 

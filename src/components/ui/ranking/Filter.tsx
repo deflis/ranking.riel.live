@@ -60,6 +60,7 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 				max: { ...current.length.max, enable: false },
 			},
 			status: { kanketsu: true, rensai: true, tanpen: true },
+			excludeAi: false,
 		}));
 	};
 
@@ -266,6 +267,22 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 							}}
 						/>
 						短編
+					</label>
+				</fieldset>
+				<fieldset>
+					<legend className={styles.label}>AI利用</legend>
+					<label>
+						<Checkbox
+							checked={config.excludeAi}
+							onChange={(event) => {
+								const value = event.currentTarget.checked;
+								setConfig((current) => ({
+									...current,
+									excludeAi: value,
+								}));
+							}}
+						/>
+						AI直接使用を除外
 					</label>
 				</fieldset>
 				<fieldset className={styles.actions}>

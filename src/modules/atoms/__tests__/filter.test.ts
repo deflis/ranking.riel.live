@@ -1,8 +1,18 @@
+import { createStore } from "jotai";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { Item } from "../../data/types";
 import { allGenres } from "../../enum/Genre";
+import { AI_DIRECT_USE_KEYWORD } from "../../utils/aiKeyword";
 import { parseDateTime } from "../../utils/temporal";
-import { checkAllGenres, getTermFromRaw, parseDateRange } from "../filter";
+import {
+	checkAllGenres,
+	excludeAiAtom,
+	filterAtom,
+	getTermFromRaw,
+	isUseFilterAtom,
+	parseDateRange,
+} from "../filter";
 
 describe("filter utilities", () => {
 	describe("checkAllGenres", () => {
@@ -74,6 +84,39 @@ describe("filter utilities", () => {
 		it("無効値はnoneを返すこと", () => {
 			expect(getTermFromRaw(undefined)).toBe("none");
 			expect(getTermFromRaw("invalid-date")).toBe("none");
+		});
+	});
+
+	describe("excludeAi filter", () => {
+		const baseItem = {
+			ncode: "n1",
+			genre: allGenres[0],
+			general_all_no: 10,
+			length: 1000,
+			general_firstup: "2024-01-01T00:00:00.000+09:00",
+			noveltype: 1,
+			end: 1,
+			keyword: "冒険 魔法",
+		} as Item;
+
+		it("excludeAiが有効なときフィルターが有効になること", () => {
+			const store = createStore();
+			expect(store.get(isUseFilterAtom)).toBe(false);
+			store.set(excludeAiAtom, true);
+			expect(store.get(isUseFilterAtom)).toBe(true);
+		});
+
+		it("excludeAiが有効なときAI直接使用作品を除外すること", () => {
+			const store = createStore();
+			store.set(excludeAiAtom, true);
+			const filter = store.get(filterAtom);
+			expect(filter(baseItem)).toBe(true);
+			expect(
+				filter({
+					...baseItem,
+					keyword: `冒険 ${AI_DIRECT_USE_KEYWORD}`,
+				}),
+			).toBe(false);
 		});
 	});
 });

@@ -81,6 +81,7 @@ export const parseCustomRankingParams = (
 		rensai?: string;
 		kanketsu?: string;
 		tanpen?: string;
+		exclude_ai?: string;
 	},
 ): CustomRankingParams => {
 	const rankingType = (type ?? RankingType.Daily) as RankingType;
@@ -98,6 +99,7 @@ export const parseCustomRankingParams = (
 		rensai: parseBoolean(search.rensai, true),
 		kanketsu: parseBoolean(search.kanketsu, true),
 		tanpen: parseBoolean(search.tanpen, true),
+		excludeAi: parseBoolean(search.exclude_ai, false),
 		rankingType,
 	};
 };
@@ -118,6 +120,7 @@ export const parseR18RankingParams = (
 		rensai?: string;
 		kanketsu?: string;
 		tanpen?: string;
+		exclude_ai?: string;
 	},
 ): R18RankingParams => {
 	const rankingType = (type ?? RankingType.Daily) as RankingType;
@@ -135,6 +138,7 @@ export const parseR18RankingParams = (
 		rensai: parseBoolean(search.rensai, true),
 		kanketsu: parseBoolean(search.kanketsu, true),
 		tanpen: parseBoolean(search.tanpen, true),
+		excludeAi: parseBoolean(search.exclude_ai, false),
 		rankingType,
 	};
 };
@@ -183,6 +187,7 @@ export const buildCustomRankingSearch = (
 		rensai: booleanFormat(params.rensai ?? true, true), // デフォルトtrue
 		kanketsu: booleanFormat(params.kanketsu ?? true, true), // デフォルトtrue
 		tanpen: booleanFormat(params.tanpen ?? true, true), // デフォルトtrue
+		exclude_ai: booleanFormat(params.excludeAi ?? false, false), // デフォルトfalse
 	};
 };
 
@@ -203,5 +208,6 @@ export const buildR18RankingSearch = (
 		rensai: booleanFormat(params.rensai ?? true, true), // デフォルトtrue
 		kanketsu: booleanFormat(params.kanketsu ?? true, true), // デフォルトtrue
 		tanpen: booleanFormat(params.tanpen ?? true, true), // デフォルトtrue
+		exclude_ai: booleanFormat(params.excludeAi ?? false, false), // デフォルトfalse
 	};
 };

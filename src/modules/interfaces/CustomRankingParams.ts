@@ -17,6 +17,7 @@ export interface CustomRankingParams {
 	rensai: boolean;
 	kanketsu: boolean;
 	tanpen: boolean;
+	excludeAi: boolean;
 	rankingType: RankingType;
 }
 

@@ -17,6 +17,7 @@ import {
 import { parseDateRange } from "../atoms/filter";
 import type { R18RankingParams } from "../interfaces/CustomRankingParams";
 import { RankingType } from "../interfaces/RankingType";
+import { withExcludedAiKeyword } from "../utils/aiKeyword";
 import { parse } from "../utils/NarouDateFormat";
 import {
 	type RankingData,
@@ -99,6 +100,7 @@ const customRankingKey = (
 		rankingType,
 		keyword,
 		notKeyword,
+		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -108,6 +110,7 @@ const customRankingKey = (
 		tanpen,
 		sites,
 	} = params;
+	const effectiveNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
 	let novelTypeParam: NovelTypeParam | null = null;
 	if (!tanpen) {
 		novelTypeParam = NovelTypeParam.Rensai;
@@ -160,7 +163,7 @@ const customRankingKey = (
 		"custom",
 		convertOrder(rankingType),
 		keyword,
-		notKeyword,
+		effectiveNotKeyword,
 		byTitle,
 		byStory,
 		minLength,

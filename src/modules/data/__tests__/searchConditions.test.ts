@@ -15,6 +15,7 @@ const defaultParams = {
 	rensai: true,
 	kanketsu: true,
 	tanpen: true,
+	excludeAi: false,
 	rankingType: RankingType.Daily,
 };
 
@@ -99,6 +100,25 @@ it("初回掲載日の絞り込みに開始日時から現在までの更新日�
 		expect(url.searchParams.get("lastup")).toBe(
 			`${from}-${now.getTime() / 1000}`,
 		);
+	} finally {
+		client.clear();
+	}
+});
+
+it("AI直接使用の除外をnotwordへ送信する", async () => {
+	const fetch = mockSearch();
+	const client = new QueryClient();
+	try {
+		await client.fetchQuery({
+			queryKey: [
+				{ ...defaultParams, notKeyword: "除外", excludeAi: true },
+				1,
+			] as const,
+			queryFn: getCustomRankingQueryFn(client),
+		});
+		const url = new URL(String(fetch.mock.calls[0][0]));
+		expect(url.searchParams.get("notword")).toBe("除外 AI直接使用");
+		expect(url.searchParams.get("keyword")).toBe("1");
 	} finally {
 		client.clear();
 	}
