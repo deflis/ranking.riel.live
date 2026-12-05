@@ -6,7 +6,6 @@ import { Fragment, useEffect, useState } from "react";
 
 import { r18Atom } from "../../../modules/atoms/global";
 import { Button } from "../atoms/Button";
-import AdSense from "./AdSense";
 
 import styles from "./ConfirmationDialog.module.css";
 
@@ -51,7 +50,6 @@ export const R18Dialog: React.FC<{
 										<br />
 										あなたは18歳以上ですか？
 									</p>
-									<AdSense />
 								</div>
 
 								<div className={styles.actions}>

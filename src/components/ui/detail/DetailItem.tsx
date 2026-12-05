@@ -203,7 +203,7 @@ const DetailItem: FC<{
 					)}
 				</p>
 			</div>
-			<FirstAd />
+			{!isR18 && <FirstAd />}
 			<div className={styles.columns}>
 				<div className={styles.storyColumn}>
 					<h2 className={styles.heading}>あらすじ</h2>
@@ -400,10 +400,10 @@ const DetailItem: FC<{
 							<PulseLoader disabled={isNotFound} />
 						)}
 					</DetailItemText>
-					<AdSense />
+					{!isR18 && <AdSense />}
 				</div>
 			</div>
-			<AdRandomWidth />
+			{!isR18 && <AdRandomWidth />}
 			<Paper className={styles.points}>
 				<h2 className={styles.heading}>獲得ポイント</h2>
 				<table className={styles.pointsTable}>
@@ -467,7 +467,7 @@ const DetailItem: FC<{
 					読む
 				</Button>
 			</p>
-			<AdSense />
+			{!isR18 && <AdSense />}
 		</>
 	);
 };

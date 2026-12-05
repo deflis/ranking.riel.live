@@ -1,7 +1,9 @@
+import { useRouterState } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useEffect } from "react";
 
 import { adModeAtom } from "../../../modules/atoms/global";
+import { isR18Path } from "../../../modules/utils/isR18Path";
 
 import styles from "./AdSense.module.css";
 
@@ -45,7 +47,10 @@ export const AdSense: React.FC<AdsenseProps> = ({
 	className,
 }) => {
 	const adMode = useAtomValue(adModeAtom);
-	return adMode ? (
+	const pathname = useRouterState({ select: (s) => s.location.pathname });
+	// AdSenseのコンテンツポリシーにより、アダルト（R18）ページでは配信不可
+	if (!adMode || isR18Path(pathname)) return null;
+	return (
 		<InnerAdSense
 			slot={slot}
 			format={format}
@@ -53,7 +58,7 @@ export const AdSense: React.FC<AdsenseProps> = ({
 			layoutKey={layoutKey}
 			className={className}
 		/>
-	) : null;
+	);
 };
 
 const InnerAdSense: React.FC<AdsenseProps> = ({

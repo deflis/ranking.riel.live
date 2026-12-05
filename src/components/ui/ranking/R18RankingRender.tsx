@@ -5,7 +5,6 @@ import { Suspense, useEffect, useState } from "react";
 import { useR18Ranking } from "../../../modules/data/r18ranking";
 import type { R18RankingParams } from "../../../modules/interfaces/CustomRankingParams";
 import { DotLoader } from "../atoms/Loader";
-import AdSense from "../common/AdSense";
 import { ErrorFallback } from "../common/ErrorFallback";
 import { SelfAd } from "../common/SelfAd";
 import { LoadMore } from "./LoadMore";
@@ -36,7 +35,6 @@ const InsideRender: React.FC<{
 					<R18RankingItem key={`${item.rank}-${item.ncode}`} item={item} />
 				))}
 			/>
-			<AdSense className={styles.fullRow} />
 			{isTail && <LoadMore onLoadMore={handleMore} />}
 		</>
 	);
@@ -74,9 +72,6 @@ export const R18RankingRender: React.FC<{
 				{renderItems}
 				<div className={styles.fullRow}>
 					<SelfAd />
-				</div>
-				<div className={styles.fullRow}>
-					<AdSense />
 				</div>
 			</div>
 		</>
