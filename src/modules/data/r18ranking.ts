@@ -163,7 +163,6 @@ const customRankingKey = (
 		convertOrder(rankingType),
 		keyword,
 		notKeyword,
-		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -180,6 +179,7 @@ const customRankingKey = (
 		[...fields, ...newFields] as const,
 		optionalFields,
 		page,
+		excludeAi,
 	] as const;
 };
 type CustomRankingKey = ReturnType<typeof customRankingKey>;
@@ -197,7 +197,6 @@ const customRankingFetcher: QueryFunction<
 		order,
 		keyword,
 		notKeyword,
-		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -207,6 +206,7 @@ const customRankingFetcher: QueryFunction<
 		fields,
 		optionalFields,
 		page,
+		excludeAi,
 	],
 }) => {
 	const searchBuilder = searchR18()
@@ -237,9 +237,9 @@ const customRankingFetcher: QueryFunction<
 	if (keyword) {
 		searchBuilder.word(keyword).byKeyword(true);
 	}
-	const effectiveNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
-	if (effectiveNotKeyword) {
-		searchBuilder.notWord(effectiveNotKeyword).byKeyword(true);
+	const apiNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
+	if (apiNotKeyword) {
+		searchBuilder.notWord(apiNotKeyword).byKeyword(true);
 	}
 	if (byTitle) {
 		searchBuilder.byTitle(byTitle);

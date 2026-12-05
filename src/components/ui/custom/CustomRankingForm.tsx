@@ -84,6 +84,7 @@ type CustomRankingConfig = {
 	notKeyword: string;
 	byTitle: boolean;
 	byStory: boolean;
+	excludeAi: boolean;
 } & FilterConfig;
 
 function getDefaultValues({
@@ -110,6 +111,7 @@ function getDefaultValues({
 		notKeyword: notKeyword ?? "",
 		byTitle,
 		byStory,
+		excludeAi: !!excludeAi,
 		genres: allGenres.reduce(
 			(accumulator, id) => {
 				accumulator[`g${id}`] = genres.includes(id);
@@ -149,7 +151,6 @@ function getDefaultValues({
 			rensai,
 			tanpen,
 		},
-		excludeAi,
 	};
 }
 

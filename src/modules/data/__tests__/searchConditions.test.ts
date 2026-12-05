@@ -15,7 +15,6 @@ const defaultParams = {
 	rensai: true,
 	kanketsu: true,
 	tanpen: true,
-	excludeAi: false,
 	rankingType: RankingType.Daily,
 };
 

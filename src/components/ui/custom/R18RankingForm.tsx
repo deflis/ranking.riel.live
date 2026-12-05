@@ -133,6 +133,7 @@ type CustomRankingConfig = {
 	notKeyword: string;
 	byTitle: boolean;
 	byStory: boolean;
+	excludeAi: boolean;
 	sites: {
 		nocturne: boolean;
 		moonLight: boolean;
@@ -165,6 +166,7 @@ function getDefaultValues({
 		notKeyword: notKeyword ?? "",
 		byTitle,
 		byStory,
+		excludeAi: !!excludeAi,
 		sites: {
 			nocturne: sites.includes(R18Site.Nocturne),
 			moonLight: sites.includes(R18Site.MoonLight),
@@ -203,7 +205,6 @@ function getDefaultValues({
 			rensai,
 			tanpen,
 		},
-		excludeAi,
 	};
 }
 

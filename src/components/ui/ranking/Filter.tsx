@@ -7,6 +7,7 @@ import { HiChevronDown } from "react-icons/hi";
 
 import {
 	type FilterConfig,
+	excludeAiAtom,
 	filterConfigAtom,
 	isUseFilterAtom,
 } from "@/modules/atoms/filter";
@@ -25,7 +26,9 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 	onClose,
 }) => {
 	const [savedConfig, setFilterConfig] = useAtom(filterConfigAtom);
+	const [savedExcludeAi, setExcludeAi] = useAtom(excludeAiAtom);
 	const [config, setConfig] = useState(savedConfig);
+	const [excludeAi, setExcludeAiLocal] = useState(savedExcludeAi);
 
 	const selectAll = () => {
 		setConfig((current) => ({
@@ -60,8 +63,8 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 				max: { ...current.length.max, enable: false },
 			},
 			status: { kanketsu: true, rensai: true, tanpen: true },
-			excludeAi: false,
 		}));
+		setExcludeAiLocal(false);
 	};
 
 	const onSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
@@ -69,6 +72,7 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 		setFilterConfig(
 			readFilterFormData(new FormData(event.currentTarget), config),
 		);
+		setExcludeAi(excludeAi);
 		onClose();
 	};
 
@@ -273,13 +277,9 @@ const InnerFilterComponent: React.FC<{ onClose: () => void }> = ({
 					<legend className={styles.label}>AI利用</legend>
 					<label>
 						<Checkbox
-							checked={config.excludeAi}
+							checked={excludeAi}
 							onChange={(event) => {
-								const value = event.currentTarget.checked;
-								setConfig((current) => ({
-									...current,
-									excludeAi: value,
-								}));
+								setExcludeAiLocal(event.currentTarget.checked);
 							}}
 						/>
 						AI直接使用を除外

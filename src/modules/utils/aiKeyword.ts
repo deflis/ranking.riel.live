@@ -11,7 +11,7 @@ export function hasAiDirectUseKeyword(keyword: string | undefined): boolean {
 /** 除外キーワードに「AI直接使用」を合成する */
 export function withExcludedAiKeyword(
 	notKeyword: string | undefined,
-	excludeAi: boolean,
+	excludeAi?: boolean,
 ): string | undefined {
 	if (!excludeAi) {
 		return notKeyword || undefined;

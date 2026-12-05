@@ -169,7 +169,6 @@ export type FilterConfig = {
 		rensai: boolean;
 		kanketsu: boolean;
 	};
-	excludeAi: boolean;
 };
 
 export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
@@ -184,7 +183,6 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 		const enableTanpen = get(enableTanpenAtom);
 		const enableRensai = get(enableRensaiAtom);
 		const enableKanketsu = get(enableKanketsuAtom);
-		const excludeAi = get(excludeAiAtom);
 		return {
 			genres: allGenres.reduce(
 				(accumulator, id) => {
@@ -225,7 +223,6 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 				rensai: enableRensai,
 				kanketsu: enableKanketsu,
 			},
-			excludeAi,
 		};
 	},
 	(_, set, config) => {
@@ -272,7 +269,6 @@ export const filterConfigAtom = atom<FilterConfig, [FilterConfig], void>(
 		set(enableTanpenAtom, config.status.tanpen);
 		set(enableRensaiAtom, config.status.rensai);
 		set(enableKanketsuAtom, config.status.kanketsu);
-		set(excludeAiAtom, config.excludeAi);
 	},
 );
 
