@@ -110,7 +110,6 @@ const customRankingKey = (
 		tanpen,
 		sites,
 	} = params;
-	const effectiveNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
 	let novelTypeParam: NovelTypeParam | null = null;
 	if (!tanpen) {
 		novelTypeParam = NovelTypeParam.Rensai;
@@ -163,7 +162,8 @@ const customRankingKey = (
 		"custom",
 		convertOrder(rankingType),
 		keyword,
-		effectiveNotKeyword,
+		notKeyword,
+		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -197,6 +197,7 @@ const customRankingFetcher: QueryFunction<
 		order,
 		keyword,
 		notKeyword,
+		excludeAi,
 		byTitle,
 		byStory,
 		minLength,
@@ -236,8 +237,9 @@ const customRankingFetcher: QueryFunction<
 	if (keyword) {
 		searchBuilder.word(keyword).byKeyword(true);
 	}
-	if (notKeyword) {
-		searchBuilder.notWord(notKeyword).byKeyword(true);
+	const effectiveNotKeyword = withExcludedAiKeyword(notKeyword, excludeAi);
+	if (effectiveNotKeyword) {
+		searchBuilder.notWord(effectiveNotKeyword).byKeyword(true);
 	}
 	if (byTitle) {
 		searchBuilder.byTitle(byTitle);
